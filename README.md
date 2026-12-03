@@ -6,7 +6,7 @@ sensibilidade e preditividade positiva em relação aos eventos anotados e pela 
 
 Projeto final de **Expressão Gráfica Computacional** — Engenharia Biomédica, PUC-Campinas (2026).
 Dupla: Lara Madaschi Heinrich Piaia (RA 24025386).
-Protocolo de 1 página: [`docs/protocolo_entrega2.pdf`](https://github.com/LaraMHP/-Trabalho-Final-da-Disciplina-de-Expressao-Grafica-Computacional/blob/a4b2cd87ef4a754503bd6bf75903c4f5104ccff4/Protocolo.pdf).
+Protocolo de 1 página: [`docs/protocolo_entrega2.pdf`](docs/protocolo_entrega2.pdf).
 
 Referência: Yam, K. J. M. et al. *Artificial intelligence diagnosis of obstructive sleep apnea using overnight
 pulse oximetry: a systematic review and Bayesian meta-analysis.* JMIR, v. 28, e80349, 2026.
@@ -14,7 +14,7 @@ DOI: [10.2196/80349](https://doi.org/10.2196/80349).
 
 ## Executar
 
-Notebook no Colab: https://colab.research.google.com/drive/1ZdNpOYHj2vAWHsLlmMKpMpmQkBi5dkqJ#scrollTo=z7j3_7X4EWI7
+Notebook no Colab: _(link do notebook)_
 
 1. Abra `notebooks/Código aquisição e processamento.ipynb` no Google Colab (já salvo com as saídas da execução)
    e, para reproduzir, use **Ambiente de execução → Executar tudo**.
@@ -23,8 +23,8 @@ Notebook no Colab: https://colab.research.google.com/drive/1ZdNpOYHj2vAWHsLlmMKp
 3. O Mendeley Data bloqueia download automático: baixe o .zip pelo botão **Download All** da
    [página da APNEA HRV+SpO2](https://data.mendeley.com/datasets/cdxs63gdzc/1) e envie-o quando o botão
    **Escolher arquivos** aparecer na Seção 1.
-4. O notebook baixa UCDDB e PSG-IPA (~2 GB), confere a integridade, processa as três bases e grava tudo em
-   `saidas/`; a Seção 11 gera `saidas_entrega2.zip` com tabelas e figuras.
+4. O notebook baixa UCDDB e PSG-IPA (~2 GB), confere a integridade, processa as três bases, roda o detector nas
+   30 configurações e grava tudo em `saidas/`; a Seção 15 gera `saidas_projeto.zip` com tabelas e figuras.
 
 Para rodar localmente: `pip install -r requirements.txt` e execute o notebook.
 
@@ -83,17 +83,45 @@ ND5 e D23 têm mais rótulos que minutos de sinal (212 e 11 min).
 ![Frequências — PSG-IPA](saidas/figuras/fig3_frequencias_psgipa.png)
 ![PSG-IPA: eventos dos 12 avaliadores](saidas/figuras/fig4_psgipa_avaliadores.png)
 
-As dúvidas sobre o detector (Etapa 4) estão na Seção 9 do notebook.
+As dúvidas sobre o detector registradas na Entrega 2 estão na Seção 9 do notebook, e as decisões tomadas antes de
+calcular os resultados, na Seção 10.
+
+## Resultados finais (protocolo revisado, emenda de 03/12/2026)
+
+Pergunta: o que determina o desempenho do ODI na identificação de IAH ≥ 15 — amostragem, filtro ou definição do
+detector? Desenho em duas fases (Seção 13.1 do notebook): seis detectores comparados na UCDDB com validação cruzada; o
+escolhido é gravado em `saidas/protocolo_v2_congelado.json` e testado sem ajuste na APNEA HRV+SpO2.
+
+| | Resultado |
+|---|---|
+| Escolhido (UCDDB) | detector B (linha de base pelo patamar, evento inteiro), limiar 3 %, positivo se ODI ≥ 17,9 ev/h; escolhido nas 5 partes |
+| Validação cruzada (UCDDB) | Se 86 %, Esp 82 % fora da amostra |
+| Teste (APNEA HRV+SpO2, 83 pacientes) | AUC 0,98 (0,96–1,00); Se 84 %, Esp 97 % |
+| Calibração no teste (corte ODI ≥ 15) | Se 31 % (A), 73 % (C), 78 % (pobm), 93 % (B); Esp 97–100 % |
+| Amostragem (8 a 0,2 Hz) e filtro | AUC muda no máximo 0,02 |
+
+A AUC do teste é otimista (só IAH < 5 ou > 25) e não diferencia os detectores; o que os diferencia é a calibração.
+Verificação automática de todas as saídas: `saidas/verificacao_requisitos.csv`. Resultados da primeira versão
+(detector do protocolo original e análises exploratórias): `saidas/resultados_*.csv`, `saidas/exploratoria_*.csv`.
+
+![Seleção na UCDDB](saidas/figuras/V1_selecao_ucddb.png)
+![Teste na APNEA HRV+SpO2](saidas/figuras/V2_teste_apnea.png)
+![Amostragem e filtro](saidas/figuras/V3_fs_filtro_congelado.png)
+![Sinal nas etapas do pipeline](saidas/figuras/R1_sinal_etapas_pipeline.png)
+
+Relatório: [`docs/relatorio_final.pdf`](docs/relatorio_final.pdf).
 
 ## Estrutura
 
 ```
-notebooks/   Código aquisição e processamento.ipynb   download, leitura, conversão, validação, pré-processamento, figuras
+notebooks/   Código aquisição e processamento.ipynb   download, leitura, validação, pré-processamento, detector, avaliação, figuras
 docs/        protocolo_entrega2.pdf                   protocolo de 1 página
+             relatorio_final.pdf                      relatório (modelo ACM)
 saidas/      registro_acesso.json, metadados_aquisicao.csv, metadados_por_base.csv,
              descricao_bases.csv, descricao_bases_resumo.csv, relatorio_validacao.csv,
              psgipa_eventos_por_avaliador.csv, manifesto_sha256_apnea_hrv_spo2.csv,
-             resumo_entrega2.json, figuras/
+             resumo_entrega2.json, checagem_alinhamento.csv, resultados_*.csv, exploratoria_*.csv,
+             resumo_resultados.json, figuras/
 dados/       (ignorado pelo git) arquivos originais das três bases
 ```
 
@@ -102,12 +130,12 @@ dados/       (ignorado pelo git) arquivos originais das três bases
 1. Aquisição e leitura (EDF → unidade física pelo cabeçalho; APNEA HRV+SpO2: sinal contínuo pelo minuto central de cada janela) — **entrega 2**
 2. Validação da SpO₂ (zeros, fora de 50–100 %, saltos > 4 %/s, lacunas ≤ 10 s interpoladas, vigília excluída) — **entrega 2**
 3. Reamostragem (nativa, 4, 1, 0,5, 0,2 Hz) × pré-processamento (nenhum, média móvel 3 s, wavelet) — **entrega 2**
-4. Detecção de dessaturações (ODI 3 % e 4 %)
-5. Avaliação na UCDDB (sensibilidade e preditividade positiva por evento; ODI × IAH)
-6. Validação nas bases externas com parâmetros congelados
+4. Detecção de dessaturações (detectores A, C e B; limiar 3 % ou 4 %) — **relatório final**
+5. Avaliação na UCDDB (Se e +P por evento, tolerância de 30 s após o fim do evento; ODI × IAH) — **relatório final**
+6. Validação nas bases externas com parâmetros congelados — **relatório final**
 
 ## Código de terceiros
 
 Bibliotecas usadas como dependência, sem cópia de código: NumPy, SciPy, pandas, Matplotlib (BSD/PSF),
-pyEDFlib (BSD), PyWavelets (MIT), xlrd (BSD), wfdb (MIT), h5py (BSD). O detector de dessaturações é implementado
+pyEDFlib (BSD), PyWavelets (MIT), xlrd (BSD), wfdb (MIT), h5py (BSD); pobm (Levy et al., 2021), só para a comparação planejada. O detector de dessaturações é implementado
 pela dupla.
