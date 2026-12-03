@@ -14,7 +14,7 @@ DOI: [10.2196/80349](https://doi.org/10.2196/80349).
 
 ## Executar
 
-Notebook no Colab: _(link do notebook)_
+Notebook no Colab: https://colab.research.google.com/drive/1ahmIeta4URdAg9G8d7l13yqinnYQUmKM#scrollTo=f2SObiURP8CA 
 
 1. Abra `notebooks/Código aquisição e processamento.ipynb` no Google Colab (já salvo com as saídas da execução)
    e, para reproduzir, use **Ambiente de execução → Executar tudo**.
