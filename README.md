@@ -6,7 +6,6 @@ sensibilidade e preditividade positiva em relação aos eventos anotados e pela 
 
 Projeto final de **Expressão Gráfica Computacional** — Engenharia Biomédica, PUC-Campinas (2026).
 Dupla: Lara Madaschi Heinrich Piaia (RA 24025386).
-Protocolo de 1 página: [`docs/protocolo_entrega2.pdf`](docs/protocolo_entrega2.pdf).
 
 Referência: Yam, K. J. M. et al. *Artificial intelligence diagnosis of obstructive sleep apnea using overnight
 pulse oximetry: a systematic review and Bayesian meta-analysis.* JMIR, v. 28, e80349, 2026.
