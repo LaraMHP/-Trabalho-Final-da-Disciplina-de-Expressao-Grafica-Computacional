@@ -1,0 +1,16 @@
+verificacao,ok,detalhe
+UCDDB: 25 registros,True,25
+APNEA HRV+SpO₂: 83 registros,True,83
+PSG-IPA: 5 registros,True,5
+"IAH recalculado reproduz o da PSG (r > 0,95)",True,r = 1.000
+Configurações por detector na UCDDB = 30,True,30
+"Detector principal sem NaN (Se, +P)",True,
+pobm calculado em ≥ 90 % da UCDDB,True,25/25
+pobm calculado em ≥ 90 % da APNEA HRV+SpO₂,True,83/83
+Protocolo v2 congelado gravado antes do teste,True,
+Fase 1: 6 candidatos avaliados,True,
+Fase 2: AUC e Se/Esp do detector congelado sem NaN,True,AUC 0.982
+Fase 2: 83 pacientes no teste,True,83
+Fase 3: 15 versões do sinal em cada base,True,"{'APNEA HRV+SpO2': 15, 'UCDDB': 15}"
+Figuras do relatório geradas,True,
+Tabelas e resumos gravados,True,

@@ -1,0 +1,266 @@
+{
+  "congelado": {
+    "data": "03/12/2026",
+    "detector": "B",
+    "descricao": "patamar (máximo), evento inteiro ≥ 10 s",
+    "limiar_pct": 3.0,
+    "corte_ODI": 17.9073756432247,
+    "fs": "nativa",
+    "pre": "nenhum",
+    "validacao_cruzada": {
+      "Se_fora_da_amostra": 0.8571428571428571,
+      "Esp_fora_da_amostra": 0.8181818181818182,
+      "escolhas_por_parte": [
+        {
+          "parte": 1,
+          "detector": "B",
+          "limiar": 3.0,
+          "corte_ODI": 17.9073756432247
+        },
+        {
+          "parte": 2,
+          "detector": "B",
+          "limiar": 3.0,
+          "corte_ODI": 17.9073756432247
+        },
+        {
+          "parte": 3,
+          "detector": "B",
+          "limiar": 3.0,
+          "corte_ODI": 18.265222558140966
+        },
+        {
+          "parte": 4,
+          "detector": "B",
+          "limiar": 3.0,
+          "corte_ODI": 17.9073756432247
+        },
+        {
+          "parte": 5,
+          "detector": "B",
+          "limiar": 3.0,
+          "corte_ODI": 17.9073756432247
+        }
+      ]
+    }
+  },
+  "desenvolvimento": [
+    {
+      "detector": "A",
+      "limiar": 3.0,
+      "AUC": 0.7922077922077922,
+      "AUC_ic_inf": 0.5897435897435898,
+      "AUC_ic_sup": 0.9583749999999998,
+      "corte_Youden": 2.9149797570850207,
+      "Se": 0.7857142857142857,
+      "Esp": 0.8181818181818182,
+      "rho": 0.7298289537380708,
+      "vies": -18.273398539189248
+    },
+    {
+      "detector": "A",
+      "limiar": 4.0,
+      "AUC": 0.7077922077922078,
+      "AUC_ic_inf": 0.4807692307692308,
+      "AUC_ic_sup": 0.8846666666666664,
+      "corte_Youden": 1.646655231560892,
+      "Se": 0.6428571428571429,
+      "Esp": 0.8181818181818182,
+      "rho": 0.6393529396821599,
+      "vies": -20.993073922595737
+    },
+    {
+      "detector": "C",
+      "limiar": 3.0,
+      "AUC": 0.8441558441558441,
+      "AUC_ic_inf": 0.6623376623376623,
+      "AUC_ic_sup": 0.9779411764705882,
+      "corte_Youden": 7.464114832535886,
+      "Se": 0.8571428571428571,
+      "Esp": 0.8181818181818182,
+      "rho": 0.7986143179877777,
+      "vies": -12.430172810575428
+    },
+    {
+      "detector": "C",
+      "limiar": 4.0,
+      "AUC": 0.8246753246753247,
+      "AUC_ic_inf": 0.6349206349206349,
+      "AUC_ic_sup": 0.9615384615384616,
+      "corte_Youden": 2.5634178905206944,
+      "Se": 0.7857142857142857,
+      "Esp": 0.8181818181818182,
+      "rho": 0.7590991386900989,
+      "vies": -16.86425443017403
+    },
+    {
+      "detector": "B",
+      "limiar": 3.0,
+      "AUC": 0.8961038961038961,
+      "AUC_ic_inf": 0.75,
+      "AUC_ic_sup": 1.0,
+      "corte_Youden": 17.9073756432247,
+      "Se": 0.9285714285714286,
+      "Esp": 0.8181818181818182,
+      "rho": 0.8810171453982812,
+      "vies": -1.696649076486127
+    },
+    {
+      "detector": "B",
+      "limiar": 4.0,
+      "AUC": 0.8896103896103896,
+      "AUC_ic_inf": 0.7337662337662337,
+      "AUC_ic_sup": 1.0,
+      "corte_Youden": 14.202401372212693,
+      "Se": 0.9285714285714286,
+      "Esp": 0.8181818181818182,
+      "rho": 0.8798619655747696,
+      "vies": -5.093695518627622
+    },
+    {
+      "detector": "pobm (1 Hz, referência)",
+      "limiar": 3.0,
+      "AUC": 0.8701298701298701,
+      "AUC_ic_inf": 0.7131928733031675,
+      "AUC_ic_sup": 0.980902777777777,
+      "corte_Youden": 9.540636042402827,
+      "Se": 0.7857142857142857,
+      "Esp": 0.8181818181818182,
+      "rho": 0.8278788735167416,
+      "vies": -6.80486449381875
+    }
+  ],
+  "teste_apnea": [
+    {
+      "metodo": "B 3 % (congelado)",
+      "n_pos": 45,
+      "n_neg": 38,
+      "n_sem_ODI": 0,
+      "AUC": 0.9824561403508771,
+      "AUC_ic_inf": 0.9562569655521783,
+      "AUC_ic_sup": 1.0,
+      "Se_corte_congelado": 0.8444444444444444,
+      "Esp_corte_congelado": 0.9736842105263158,
+      "Se_ODI15": 0.9333333333333333,
+      "Esp_ODI15": 0.9736842105263158
+    },
+    {
+      "metodo": "A 3 % (comparação)",
+      "n_pos": 45,
+      "n_neg": 38,
+      "n_sem_ODI": 0,
+      "AUC": 0.9789473684210527,
+      "AUC_ic_inf": 0.9505785154767713,
+      "AUC_ic_sup": 0.9970622796709753,
+      "Se_corte_congelado": 0.24444444444444444,
+      "Esp_corte_congelado": 1.0,
+      "Se_ODI15": 0.3111111111111111,
+      "Esp_ODI15": 1.0
+    },
+    {
+      "metodo": "C 3 % (comparação)",
+      "n_pos": 45,
+      "n_neg": 38,
+      "n_sem_ODI": 0,
+      "AUC": 0.9912280701754386,
+      "AUC_ic_inf": 0.9753197231107469,
+      "AUC_ic_sup": 1.0,
+      "Se_corte_congelado": 0.6444444444444445,
+      "Esp_corte_congelado": 1.0,
+      "Se_ODI15": 0.7333333333333333,
+      "Esp_ODI15": 1.0
+    },
+    {
+      "metodo": "pobm 1 Hz (referência)",
+      "n_pos": 45,
+      "n_neg": 38,
+      "n_sem_ODI": 0,
+      "AUC": 0.9894736842105263,
+      "AUC_ic_inf": 0.971433190792947,
+      "AUC_ic_sup": 1.0,
+      "Se_corte_congelado": 0.7777777777777778,
+      "Esp_corte_congelado": 1.0,
+      "Se_ODI15": 0.7777777777777778,
+      "Esp_ODI15": 1.0
+    },
+    {
+      "metodo": "congelado, sem não dessaturantes",
+      "n_pos": 34,
+      "n_neg": 38,
+      "n_sem_ODI": 0,
+      "AUC": 1.0,
+      "AUC_ic_inf": 1.0,
+      "AUC_ic_sup": 1.0,
+      "Se_corte_congelado": 1.0,
+      "Esp_corte_congelado": 0.9736842105263158,
+      "Se_ODI15": 1.0,
+      "Esp_ODI15": 0.9736842105263158
+    }
+  ],
+  "teste_apnea_por_grupo": [
+    {
+      "grupo": "controle",
+      "n": 38,
+      "ODI_mediana": 5.103727497207888,
+      "classificados_positivos": 0.02631578947368421
+    },
+    {
+      "grupo": "dessaturante",
+      "n": 34,
+      "ODI_mediana": 37.440975762804925,
+      "classificados_positivos": 1.0
+    },
+    {
+      "grupo": "não dessaturante",
+      "n": 11,
+      "ODI_mediana": 17.39325842696629,
+      "classificados_positivos": 0.36363636363636365
+    }
+  ],
+  "psgipa": [
+    {
+      "registro": "SN1",
+      "ODI": 9.496402877697841,
+      "IAH_min": 4.489208633093525,
+      "IAH_max": 6.561151079136691,
+      "avaliadores_IAH15": 0,
+      "concordancia": 1.0
+    },
+    {
+      "registro": "SN2",
+      "ODI": 17.938144329896907,
+      "IAH_min": 1.6494845360824744,
+      "IAH_max": 6.804123711340207,
+      "avaliadores_IAH15": 0,
+      "concordancia": 0.0
+    },
+    {
+      "registro": "SN3",
+      "ODI": 35.15818431911967,
+      "IAH_min": 44.896836313617605,
+      "IAH_max": 55.79092159559835,
+      "avaliadores_IAH15": 12,
+      "concordancia": 1.0
+    },
+    {
+      "registro": "SN4",
+      "ODI": 9.141274238227147,
+      "IAH_min": 0.16620498614958448,
+      "IAH_max": 6.315789473684211,
+      "avaliadores_IAH15": 0,
+      "concordancia": 1.0
+    },
+    {
+      "registro": "SN5",
+      "ODI": 15.121105552528604,
+      "IAH_min": 3.566298479369954,
+      "IAH_max": 14.265193917479817,
+      "avaliadores_IAH15": 0,
+      "concordancia": 1.0
+    }
+  ],
+  "fs_filtro_max_abs_dAUC": {
+    "APNEA HRV+SpO2": 0.00760233918128661,
+    "UCDDB": 0.019480519480519543
+  }
+}

@@ -1,0 +1,7 @@
+estrato,classe,Se,eventos
+queda anotada < 3 %,apneia,0.0,56
+queda anotada < 3 %,hipopneia,0.04807692307692308,416
+queda anotada ≥ 3 %,apneia,0.36178107606679033,539
+queda anotada ≥ 3 %,hipopneia,0.18315018315018314,1911
+sem queda anotada,apneia,0.06666666666666667,15
+sem queda anotada,hipopneia,0.010309278350515464,97

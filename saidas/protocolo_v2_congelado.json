@@ -1,0 +1,45 @@
+{
+  "data": "03/12/2026",
+  "detector": "B",
+  "descricao": "patamar (máximo), evento inteiro ≥ 10 s",
+  "limiar_pct": 3.0,
+  "corte_ODI": 17.9073756432247,
+  "fs": "nativa",
+  "pre": "nenhum",
+  "validacao_cruzada": {
+    "Se_fora_da_amostra": 0.8571428571428571,
+    "Esp_fora_da_amostra": 0.8181818181818182,
+    "escolhas_por_parte": [
+      {
+        "parte": 1,
+        "detector": "B",
+        "limiar": 3.0,
+        "corte_ODI": 17.9073756432247
+      },
+      {
+        "parte": 2,
+        "detector": "B",
+        "limiar": 3.0,
+        "corte_ODI": 17.9073756432247
+      },
+      {
+        "parte": 3,
+        "detector": "B",
+        "limiar": 3.0,
+        "corte_ODI": 18.265222558140966
+      },
+      {
+        "parte": 4,
+        "detector": "B",
+        "limiar": 3.0,
+        "corte_ODI": 17.9073756432247
+      },
+      {
+        "parte": 5,
+        "detector": "B",
+        "limiar": 3.0,
+        "corte_ODI": 17.9073756432247
+      }
+    ]
+  }
+}
